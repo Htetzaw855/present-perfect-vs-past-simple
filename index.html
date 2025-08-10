@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Past Simple vs Present Perfect – MCQ Quiz (Intermediate)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #60a5fa;
+      --wrong: #ef4444;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% 10%, #0b1220, var(--bg));
+      color: var(--text);
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    h1 { font-size: 1.4rem; margin: 0; font-weight: 700; letter-spacing: .2px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #0b1020; color: var(--text);
+      cursor: pointer; transition: transform .05s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { background: #0d1330; border-color: #2b3a5c; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: linear-gradient(180deg, #1a233b, #10172a); border-color: #2a3a5c; }
+    .btn.accent { background: linear-gradient(180deg, #14472a, #0f2e1c); border-color: #1d5f3b; }
+    .btn.reset { background: linear-gradient(180deg, #3b1a1a, #2a1010); border-color: #5c2a2a; }
+
+    .card {
+      background: linear-gradient(180deg, #0d1324, #0b1120);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin: 14px 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .muted { color: var(--muted); }
+
+    .question-stem { font-size: 1.05rem; line-height: 1.5; margin-bottom: 12px; }
+    .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .option { display: flex; gap: 10px; align-items: center; }
+    .radio {
+      width: 22px; height: 22px; border: 2px solid #334155; border-radius: 999px; display: grid; place-items: center; flex: 0 0 auto;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .radio > span { width: 10px; height: 10px; border-radius: 999px; background: transparent; display: block; transition: background .2s ease; }
+    .option input { display: none; }
+    .option input:checked + .radio { border-color: var(--accent-2); background: #0b1b38; }
+    .option input:checked + .radio > span { background: var(--accent-2); }
+    .option label { flex: 1; cursor: pointer; }
+
+    .feedback { margin-top: 8px; font-size: .98rem; }
+    .correct { color: var(--accent); }
+    .wrong { color: var(--wrong); }
+
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .progress { height: 10px; background: #0b0f1a; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; flex: 1; }
+    .progress > div { height: 100%; width: 0%; background: linear-gradient(90deg, #60a5fa, #22c55e); transition: width .3s ease; }
+
+    .badge { font-size: .85rem; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: #0b1020; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; padding: 2px 6px; border: 1px solid #2a3348; border-bottom-width: 2px; border-radius: 6px; background: #0a1222; }
+
+    @media (min-width: 700px) {
+      .options { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Past Simple vs Present Perfect – Multiple Choice Quiz</h1>
+      <div class="controls">
+        <button class="btn primary" id="btn-start">Start</button>
+        <button class="btn" id="btn-shuffle">Shuffle Options <span class="kbd">S</span></button>
+        <button class="btn reset" id="btn-reset">Reset</button>
+        <span class="badge" id="badge-num">12 questions</span>
+      </div>
+    </header>
+
+    <p class="muted">Answer each question and click Check. Use A/B/C style choices. You’ll get instant feedback and a final review.</p>
+
+    <section id="quiz"></section>
+
+    <div class="footer">
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div class="badge" id="score">Score: 0/0</div>
+    </div>
+
+    <div class="card" id="review" style="display:none;"></div>
+
+    <div class="card">
+      <details>
+        <summary><strong>Teacher tips</strong></summary>
+        <ul>
+          <li>Use past time markers like yesterday, last year, in 2010, then for Past Simple.</li>
+          <li>Use ever, never, already, yet, just, so far, this week, since, for for Present Perfect.</li>
+          <li>Edit or add questions directly in the QUESTION_BANK array in the script below.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    // Converted from the provided Python logic to a browser-based interactive quiz
+
+    const QUESTION_BANK = [
+      { stem: "I ______ my keys. Can you help me look for them?", options: ["lost", "have lost", "was losing"], answer: 1, explanation: "Present perfect (have lost) for a recent result with present relevance (the keys are still lost)." },
+      { stem: "We ______ to Japan in 2018.", options: ["have traveled", "traveled", "have been traveling"], answer: 1, explanation: "Past simple (traveled) with a finished time expression (in 2018)." },
+      { stem: "She ______ three reports this morning, and she’s still working on the fourth.", options: ["wrote", "has written", "was writing"], answer: 1, explanation: "Present perfect (has written) for an unfinished time period (this morning is still ongoing)." },
+      { stem: "I ______ him yesterday at the conference.", options: ["have seen", "saw", "have been seeing"], answer: 1, explanation: "Past simple (saw) with a finished time marker (yesterday)." },
+      { stem: "They ______ each other since primary school.", options: ["knew", "have known", "were knowing"], answer: 1, explanation: "Present perfect (have known) with since + starting point; ongoing state up to now." },
+      { stem: "We ______ dinner already, but thanks for the invitation.", options: ["had", "have had", "have been having"], answer: 1, explanation: "Present perfect (have had) with already indicates a completed action relevant to the present." },
+      { stem: "He ______ the email an hour ago.", options: ["has sent", "sent", "has been sending"], answer: 1, explanation: "Past simple (sent) with a finished time expression (an hour ago)." },
+      { stem: "______ you ever ______ a shooting star?", options: ["Did / see", "Have / seen", "Have / saw"], answer: 1, explanation: "Present perfect (Have you ever seen) for life experience without a specific time." },
+      { stem: "We ______ the new museum yet. Is it good?", options: ["didn’t visit", "haven’t visited", "haven’t been visiting"], answer: 1, explanation: "Present perfect negative with yet (haven’t visited)." },
+      { stem: "I ______ my leg last winter while skiing.", options: ["have broken", "broke", "was breaking"], answer: 1, explanation: "Past simple (broke) with finished time (last winter) and a completed event." },
+      { stem: "She ______ just ______ the news, so she’s still shocked.", options: ["has / heard", "have / heard", "did / hear"], answer: 0, explanation: "Present perfect with just (has just heard) for very recent events with present relevance." },
+      { stem: "We ______ in this city for five years.", options: ["lived", "have lived", "were living"], answer: 1, explanation: "Present perfect (have lived) with for + period for an action continuing up to now." },
+      { stem: "I ______ my homework last night, so I can relax today.", options: ["have finished", "finished", "was finishing"], answer: 1, explanation: "Past simple (finished) with finished time (last night)." },
+      { stem: "They ______ three meetings so far this week.", options: ["had", "have had", "were having"], answer: 1, explanation: "Present perfect (have had) with so far and an unfinished time period (this week)." },
+      { stem: "When ______ you ______ your driving test?", options: ["have / taken", "did / take", "did / took"], answer: 1, explanation: "Past simple question (did you take) because we imply a finished, specific time." },
+      { stem: "I ______ in London in 2010, but I live elsewhere now.", options: ["have lived", "lived", "was living"], answer: 1, explanation: "Past simple (lived) with finished time (in 2010); the situation is no longer true." },
+      { stem: "She ______ many new friends since she moved here.", options: ["made", "has made", "was making"], answer: 1, explanation: "Present perfect (has made) with since + starting point; result up to now." },
+      { stem: "I ______ already ______ that movie twice.", options: ["have / seen", "did / see", "was / seeing"], answer: 0, explanation: "Present perfect with already (have already seen) for repeated experiences up to now." },
+      { stem: "We ______ the report last week and sent it to the client.", options: ["have completed", "completed", "were completing"], answer: 1, explanation: "Past simple (completed) with finished time (last week)." },
+      { stem: "He ______ to call me back yet.", options: ["didn’t manage", "hasn’t managed", "hasn’t been managing"], answer: 1, explanation: "Present perfect negative with yet (hasn’t managed) suggests expectation up to now." },
+      { stem: "How long ______ you ______ your current job?", options: ["have / had", "have / been having", "did / have"], answer: 0, explanation: "Present perfect (have you had) with how long for duration up to now (state verb have)." },
+      { stem: "They ______ the contract two days ago.", options: ["have signed", "signed", "have been signing"], answer: 1, explanation: "Past simple (signed) with finished time (two days ago)." },
+      { stem: "We ______ just ______ the presentation. Do you want to see it?", options: ["have / finished", "did / finish", "have / been finishing"], answer: 0, explanation: "Present perfect with just (have just finished) for recent completion with present relevance." },
+      { stem: "I ______ this phone since last summer.", options: ["had", "have had", "was having"], answer: 1, explanation: "Present perfect (have had) with since + starting point for a continuing state." },
+      { stem: "______ you ______ the match last night?", options: ["Have / watched", "Did / watch", "Did / watched"], answer: 1, explanation: "Past simple (Did you watch) with finished time (last night)." },
+      { stem: "She ______ in three countries so far.", options: ["lived", "has lived", "was living"], answer: 1, explanation: "Present perfect (has lived) with so far for life experience up to now." },
+      { stem: "We ______ to that restaurant many times, and it’s always great.", options: ["went", "have gone", "have been"], answer: 2, explanation: "Present perfect ‘have been’ (as visitors/customers) for repeated experience; ‘have gone’ means still away." },
+      { stem: "I ______ him before, but I can’t remember where.", options: ["met", "have met", "was meeting"], answer: 1, explanation: "Present perfect (have met) for unspecified time/experience at some point in the past." },
+      { stem: "They ______ the project on Monday and finished it on Thursday.", options: ["have started", "started", "were starting"], answer: 1, explanation: "Past simple (started) with specific finished times (on Monday/Thursday)." },
+      { stem: "I ______ my password again. Can you reset it?", options: ["forgot", "have forgotten", "was forgetting"], answer: 1, explanation: "Present perfect (have forgotten) with a current result (still can’t remember)." }
+    ];
+
+    const state = {
+      started: false,
+      shuffleOptions: true,
+      answers: [],
+      score: 0,
+      numQuestions: 12,
+      questions: [],
+    };
+
+    const el = sel => document.querySelector(sel);
+    const quizEl = el('#quiz');
+    const progressEl = el('#progress-bar');
+    const scoreEl = el('#score');
+    const reviewEl = el('#review');
+    const badgeNum = el('#badge-num');
+
+    function sample(array, k) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(k, copy.length));
+    }
+
+    function shuffle(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function start() {
+      state.started = true;
+      state.answers = Array(state.numQuestions).fill(null);
+      state.score = 0;
+      state.questions = sample(QUESTION_BANK, state.numQuestions).map(q => ({ ...q }));
+      render();
+    }
+
+    function checkAnswer(qIndex) {
+      const radios = document.getElementsByName(`q${qIndex}`);
+      let chosen = null;
+      radios.forEach((r, idx) => { if (r.checked) chosen = idx; });
+      if (chosen === null) return;
+
+      const q = state.questions[qIndex];
+      const correct = q.answer;
+      const feedback = el(`#feedback-${qIndex}`);
+      const isCorrect = chosen === correct;
+      state.answers[qIndex] = chosen;
+      if (isCorrect) state.score += 1;
+      feedback.innerHTML = isCorrect
+        ? `<span class="correct">✓ Correct!</span> ${q.explanation}`
+        : `<span class="wrong">✗ Incorrect.</span> Correct answer: <strong>${String.fromCharCode(65 + correct)}) ${q.options[correct]}</strong><br>${q.explanation}`;
+      updateFooter();
+      maybeShowReview();
+    }
+
+    function updateFooter() {
+      const answered = state.answers.filter(x => x !== null).length;
+      const pct = Math.round(100 * answered / state.questions.length);
+      progressEl.style.width = pct + '%';
+      scoreEl.textContent = `Score: ${state.score}/${state.questions.length}`;
+    }
+
+    function maybeShowReview() {
+      const done = state.answers.every(x => x !== null);
+      if (!done) return;
+      const lines = state.questions.map((q, i) => {
+        const chosen = state.answers[i];
+        const correct = q.answer;
+        const res = chosen === correct ? '✓' : '✗';
+        return `${res} Q${i + 1}: ${q.stem}\n - Your answer: ${chosen !== null ? `${String.fromCharCode(65 + chosen)}) ${q.options[chosen]}` : '—'}\n - Correct: ${String.fromCharCode(65 + correct)}) ${q.options[correct]}\n - Why: ${q.explanation}`;
+      }).join('\n\n');
+      reviewEl.style.display = 'block';
+      reviewEl.textContent = `Quick Review:\n\n${lines}`;
+    }
+
+    function render() {
+      badgeNum.textContent = `${state.numQuestions} questions`;
+      quizEl.innerHTML = '';
+      reviewEl.style.display = 'none';
+
+      state.questions.forEach((q, i) => {
+        const options = state.shuffleOptions ? shuffle(q.options) : q.options.slice();
+        const correctValue = q.options[q.answer];
+        const newCorrectIndex = options.indexOf(correctValue);
+        q.answer = newCorrectIndex; // keep correct index aligned with possibly shuffled options
+        q.options = options;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        const labels = ['A', 'B', 'C'];
+        card.innerHTML = `
+          <div class="question-stem">Q${i + 1}. ${q.stem}</div>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <div class="option">
+                <input type="radio" id="q${i}-${idx}" name="q${i}">
+                <div class="radio"><span></span></div>
+                <label for="q${i}-${idx}"><strong>${labels[idx]})</strong> ${opt}</label>
+              </div>
+            `).join('')}
+          </div>
+          <div class="feedback muted" id="feedback-${i}">Select an option, then click Check.</div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn accent" onclick="checkAnswer(${i})">Check</button>
+            <button class="btn" onclick="document.querySelectorAll('[name=\'q${i}\']').forEach(r=>r.checked=false); document.getElementById('feedback-${i}').textContent='Select an option, then click Check.';">Clear</button>
+          </div>
+        `;
+        quizEl.appendChild(card);
+      });
+
+      updateFooter();
+    }
+
+    // Controls
+    document.getElementById('btn-start').addEventListener('click', () => { start(); });
+    document.getElementById('btn-reset').addEventListener('click', () => { start(); });
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      state.shuffleOptions = !state.shuffleOptions;
+      const label = state.shuffleOptions ? 'Shuffle Options S' : 'Keep Order S';
+      document.getElementById('btn-shuffle').textContent = label;
+      start();
+    });
+
+    // Keyboard shortcut for shuffle (S)
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 's') {
+        document.getElementById('btn-shuffle').click();
+      }
+    });
+
+    // Auto-start
+    start();
+  </script>
+</body>
+</html>
